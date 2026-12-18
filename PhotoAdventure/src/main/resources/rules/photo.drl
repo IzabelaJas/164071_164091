@@ -1,0 +1,1055 @@
+package rules;
+
+import java.util.Arrays;
+import photo.PolaczenieGui;
+
+global PolaczenieGui gui;
+
+
+declare enum TypWyboru
+    JEDNOKROTNY("RadioButton"),
+    WIELOKROTNY("CheckBox");
+    nazwa : String
+end
+
+declare enum Temat
+    OCHOTA("Czy masz dziś ochotę fotografować?"),
+    ZWIAZANE_Z_FOTOGRAFIA("Czy chcesz zrobić dziś coś związanego z fotografią?"),
+    AKTYWNY_UMYSLOWO("Czy czujesz się dziś aktywny umysłowo?"),
+    INSPIRACJA_Z_SIEBIE("Czy chcesz znaleźć inspirację w sobie?"),
+    TOWARZYSKI("Czy masz dziś ochotę na towarzystwo?"),
+    PUBLIKACJA("Czym chcesz się zająć? (możesz wybrać kilka)"),
+    MISTRZOWIE("Których mistrzów fotografii chcesz poznać? (możesz wybrać kilku)"),
+    FOTOGRAFOWAC_SIEBIE("Czy chcesz fotografować siebie?"),
+    KTOS_INNY("Czy chcesz, żeby ktoś inny zrobił Ci zdjęcie?"),
+    ARTYSTYCZNIE("Czy czujesz się dziś artystycznie?"),
+    BRAK_PEWNOSCI("Czy to dlatego, że brakuje Ci pewności siebie, gdy ktoś robi Ci zdjęcia?"),
+    WIECEJ_PEWNOSCI("Czy chcesz być bardziej pewny siebie?"),
+    OBSZAR_PEWNOSCI("Gdzie chcesz mieć więcej pewności siebie?"),
+    CZEGO_SIE_BOISZ("Czego boisz się bardziej?"),
+    POWOD_OBAWY("Co dokładnie Cię niepokoi?"),
+    NA_GLEBOKA_WODE("Czy chcesz od razu skoczyć na głęboką wodę?"),
+    ROZMOWA("Czy chcesz rozmawiać z osobami, które fotografujesz?"),
+    ODLEGLOSC("Wolisz być bliżej czy dalej od fotografowanych osób?"),
+    KOLEJNY_KROK("Czy jesteś gotowy zrobić kolejny krok?"),
+    GDZIE_CZY_CO("Co chcesz dziś wybrać?"),
+    WYJSC_Z_DOMU("Czy chcesz wyjść z domu?"),
+    BLISKO_DOMU("Czy chcesz podróżować blisko domu?"),
+    ZASIEG_SPACERU("Czy chcesz zostać w zasięgu spaceru?"),
+    ZA_GRANICE("Czy chcesz wyjechać za granicę?"),
+    PRZEDMIOTY("Czy chcesz fotografować przedmioty?"),
+    WYZWANIE("Czy masz ochotę na wyzwanie?"),
+    CO_ODWROTNIE("Wybierz jedną rzecz, którą zrobisz odwrotnie niż zwykle:"),
+    Z_DALEKA("Czy zwykle fotografujesz z dużej odległości?"),
+    PORA_DNIA("Kiedy zwykle fotografujesz?"),
+    BARWY("Jak zwykle fotografujesz?"),
+    RETRO("Czy czujesz się dziś retro?"),
+    CIERPLIWOSC("Czy jesteś cierpliwy?"),
+    TEMAT_ZDJEC("Wybierz jeden temat do fotografowania:"),
+    RODZAJ_ZESTAWIENIA("Jakie zestawienie chcesz sfotografować?"),
+    KOMPOZYCJA_CZY_KSZTALTY("Czy chcesz skupić się na kompozycji, czy na kształtach?"),
+    TRADYCYJNA_KOMPOZYCJA("Czy chcesz fotografować w tradycyjnych kompozycjach?"),
+    JAKIE_KSZTALTY("Jakich kształtów chcesz dziś szukać? (możesz wybrać kilka)"),
+    TWARZ_CZY_CIALO("Wybierz: twarz czy ciało?");
+    tresc : String
+end
+
+declare enum Opcja
+    TAK("Tak"),
+    NIE("Nie"),
+    W_SOBIE("W sobie samym"),
+    W_FOTOGRAFII("W swojej fotografii"),
+    OBCYCH_LUDZI("Fotografowania obcych ludzi"),
+    OPINII_INNYCH("Tego, co inni pomyślą o moich zdjęciach"),
+    DZIELENIE_SIE("Boję się dzielić swoimi zdjęciami"),
+    BRAK_LAJKOW("Martwi mnie brak „lajków”"),
+    BLIZEJ("Bliżej"),
+    DALEJ("Dalej"),
+    GDZIE("Gdzie fotografować"),
+    CO("Co fotografować"),
+    USTAWIENIA("Ustawienia aparatu"),
+    PALETA_KOLOROW("Paleta kolorów"),
+    APARAT("Aparat"),
+    W_DZIEN("W dzień"),
+    W_NOCY("W nocy"),
+    W_KOLORZE("W kolorze"),
+    CZARNO_BIALO("Czarno-biało"),
+    ZESTAWIENIA("Zestawienia (kontrasty)"),
+    ELEMENTY_GRAFICZNE("Elementy graficzne"),
+    EMOCJE("Emocje"),
+    KONTRAST_EMOCJI("Przeciwne emocje (np. radość i smutek)"),
+    KONTRAST_FIZYCZNY("Cechy fizyczne (np. duży i mały)"),
+    KONTRAST_KOLOROW("Kolory (np. ciepłe i zimne)"),
+    KOMPOZYCJA("Kompozycja"),
+    KSZTALTY("Kształty"),
+    KWADRATY("Kwadraty"),
+    TROJKATY("Trójkąty"),
+    KOLA("Koła"),
+    TWARZ("Twarz"),
+    CIALO("Ciało"),
+    KOUDELKA("Josef Koudelka"),
+    CARTIER_BRESSON("Henri Cartier-Bresson"),
+    AVEDON("Richard Avedon"),
+    BLOG("Blog lub strona internetowa"),
+    FOTOKSIAZKA("Fotoksiążka lub zin"),
+    POKAZ_SLAJDOW("Pokaz slajdów wideo");
+    tekst : String
+end
+
+declare enum Kierunek
+    AUTOPORTRET("Fotografowanie siebie"),
+    PEWNOSC_SIEBIE("Praca nad pewnością siebie"),
+    SZUKANIE_MIEJSCA("Szukanie miejsca do fotografowania"),
+    SZUKANIE_TEMATU("Szukanie tematu zdjęć"),
+    FOTOGRAFIA_BEZ_ZDJEC("Fotografia, ale bez robienia zdjęć"),
+    ODPOCZYNEK("Odpoczynek od fotografii");
+    opis : String
+end
+
+declare enum Komunikat
+    ZACHETA("Twój brak pewności siebie powstrzymuje Cię przed spełnianiem marzeń. Popracujmy nad tym!");
+    tekst : String
+end
+
+declare enum Zadanie
+    PORTRET_OD_BLISKICH("Poproś przyjaciela, partnera lub kogoś z rodziny, żeby zrobił Ci portrety."),
+    WLASNY_CIEN("Sfotografuj swój własny cień."),
+    SELFIE_W_LUSTRZE("Zrób selfie w lustrze."),
+    LISTA_LEKOW("Zrób listę małych, mało ryzykownych rzeczy, które Cię przerażają. Rób jedną dziennie."),
+    PUBLIKUJ_ULUBIONE("Publikuj zdjęcia, które TY kochasz. Jeśli Ty je kochasz, inni też je pokochają."),
+    USUN_INSTAGRAM("Usuń Instagrama, żeby przestać porównywać się z innymi fotografami."),
+    POPROS_OBCYCH("Poproś obcych o zgodę na portret. Pytaj tak długo, aż 10 osób powie „tak”."),
+    LAMPA_BLYSKOWA("Użyj lampy błyskowej. Zobaczysz, że ludzie wcale się tym nie przejmują."),
+    TECHNIKA_WIDEO("Technika wideo: 1. Udawaj, że nagrywasz film. 2. Podejdź bliżej do osoby. 3. Zrób zdjęcie."),
+    TECHNIKA_WEDKARZA("Technika wędkarza: 1. Wybierz scenę. 2. Poczekaj, aż ktoś wejdzie w kadr. 3. Zrób zdjęcie."),
+    DZIESIEC_ODMOW("Spróbuj, żeby 10 osób odmówiło Ci pozowania do zdjęcia."),
+    WARSZTATY("Pokonaj swoje lęki i poznaj nowych ludzi - zapisz się na warsztaty fotograficzne."),
+    JAK_DLUGO("Sprawdź, jak długo możesz fotografować jedną osobę, zanim sobie pójdzie."),
+    DOBRA_ROBOTA("Dobra robota, że tu dotarłeś! Ćwicz dalej, aż poczujesz się gotowy na kolejny krok."),
+    TORBA_NA_APARAT("Sfotografuj to, co masz w torbie na aparat."),
+    BLISCY_W_DOMU("Zrób sesję zdjęciową swoim bliskim w domu."),
+    PIEC_PRZECZNIC("Fotografuj w promieniu 5 przecznic od domu."),
+    DUZE_MIASTO("Pojedź fotografować do najbliższego dużego miasta."),
+    PODROZ_ZAGRANICZNA("Zaplanuj zagraniczną wyprawę fotograficzną."),
+    WYCIECZKA_PO_KRAJU("Wybierz się w podróż po kraju, poza swoje województwo."),
+    STALA_ODLEGLOSC("Ustaw ostrość na 0,7 m i przez miesiąc fotografuj tylko z tej odległości."),
+    TYLKO_MAKRO("Fotografuj dziś tylko w trybie makro."),
+    FOTOGRAFUJ_W_NOCY("Zwykle fotografujesz w dzień, więc dziś fotografuj w nocy."),
+    FOTOGRAFUJ_W_DZIEN("Zwykle fotografujesz w nocy, więc dziś fotografuj w dzień."),
+    FOTOGRAFUJ_CZARNO_BIALO("Zwykle fotografujesz w kolorze, więc dziś fotografuj czarno-biało."),
+    FOTOGRAFUJ_W_KOLORZE("Zwykle fotografujesz czarno-biało, więc dziś fotografuj w kolorze."),
+    TYLKO_TELEFON("Fotografuj dziś tylko telefonem."),
+    APARAT_JEDNORAZOWY("Użyj aparatu jednorazowego."),
+    INSTAX("Użyj aparatu natychmiastowego, np. Fujifilm Instax."),
+    ZESTAWIENIE_EMOCJI("Sfotografuj dwie przeciwne emocje w jednym kadrze."),
+    ZESTAWIENIE_FIZYCZNE("Sfotografuj kontrast fizyczny, np. coś dużego obok czegoś małego."),
+    ZESTAWIENIE_KOLOROW("Sfotografuj kontrastujące ze sobą kolory."),
+    TROJPODZIAL("Fotografuj zgodnie z zasadą trójpodziału."),
+    SPIRALA_FIBONACCIEGO("Fotografuj zgodnie ze spiralą Fibonacciego."),
+    ZLOTY_PROSTOKAT("Fotografuj zgodnie ze złotym prostokątem."),
+    OKO_NA_SRODKU("Umieść oko na środku kadru."),
+    KAT_GORNY_DOLNY("Fotografuj z wysokiego i z niskiego kąta."),
+    KAT_HOLENDERSKI("Fotografuj z przechylonym horyzontem (kąt holenderski)."),
+    FOTOGRAFUJ_KWADRATY("Szukaj i fotografuj kwadraty."),
+    FOTOGRAFUJ_TROJKATY("Szukaj i fotografuj trójkąty."),
+    FOTOGRAFUJ_KOLA("Szukaj i fotografuj koła."),
+    MIMIKA_TWARZY("Fotografuj dziś tylko mimikę twarzy."),
+    GESTY_CIALA("Fotografuj dziś tylko gesty ciała."),
+    POLACZ_HOBBY("Połącz fotografię z innymi zainteresowaniami: muzyką, rysowaniem, pisaniem."),
+    SPACER_BEZ_ZDJEC("Przejdź się wokół bloku. Tylko się rozglądaj i nie rób żadnych zdjęć."),
+    WYSTAWA("Zrób małą wystawę swoich zdjęć w lokalnej kawiarni albo u siebie w domu."),
+    FILM_NA_YOUTUBE("Nagraj film i wrzuć go na YouTube."),
+    PROWADZ_BLOG("Pracuj nad swoim blogiem lub stroną internetową."),
+    WYDAJ_FOTOKSIAZKE("Wydaj własnym nakładem fotoksiążkę lub zin. Rozdaj kopie bliskim, a wersję ebook udostępnij za darmo."),
+    ZROB_POKAZ_SLAJDOW("Zrób wideo-pokaz slajdów ze swoich zdjęć."),
+    STUDIUJ_KOUDELKE("Przejrzyj zdjęcia Josefa Koudelki i zastanów się, co w nich działa."),
+    STUDIUJ_CARTIER_BRESSONA("Przejrzyj zdjęcia Henriego Cartier-Bressona i zastanów się, co w nich działa."),
+    STUDIUJ_AVEDONA("Przejrzyj portrety Richarda Avedona i zastanów się, co w nich działa.");
+    tresc : String
+end
+
+declare Pytanie
+    temat : Temat
+    opcje : java.util.List
+    domyslna : Opcja
+    typ : TypWyboru
+    wybrane : java.util.List
+end
+
+declare Odpowiedz
+    temat : Temat
+    wartosc : Opcja
+end
+
+declare Cel
+    kierunek : Kierunek
+end
+
+declare Zalecenie
+    zadanie : Zadanie
+end
+
+rule "Pokaż pytanie użytkownikowi"
+salience 5
+when
+    $p : Pytanie(wybrane.size() == 0)
+then
+	gui.ustawPytanie($p, $p.getTemat().getTresc(), $p.getOpcje().size(), $p.getWybrane(),
+                 $p.getDomyslna().getTekst(), $p.getTyp().getNazwa());
+end
+
+rule "Pokaż opcję pytania"
+salience 4
+when
+    $p : Pytanie(wybrane.size() == 0, $lista : opcje)
+    $o : Opcja() from $lista
+then
+    gui.ustawOpcje($lista.indexOf($o), $o, $o.getTekst());
+end
+
+rule "Zapisz odpowiedź użytkownika"
+salience 10
+when
+    $p : Pytanie($t : temat, $lista : wybrane, wybrane.size() > 0)
+    $o : Opcja() from $lista
+then
+    insert(new Odpowiedz($t, $o));
+end
+
+rule "Usuń pytanie, na które jest już odpowiedź"
+when
+    $p : Pytanie($t : temat)
+    Odpowiedz(temat == $t)
+then
+    delete($p);
+end
+
+rule "Pokaż zadanie użytkownikowi"
+when
+    Zalecenie($z : zadanie)
+then
+    gui.dodajZalecenie($z.getTresc());
+end
+
+rule "Cel: fotografowanie siebie"
+when
+    Odpowiedz(temat == Temat.OCHOTA, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.FOTOGRAFOWAC_SIEBIE, wartosc == Opcja.TAK)
+then
+    insert(new Cel(Kierunek.AUTOPORTRET));
+end
+
+rule "Cel: praca nad pewnością siebie"
+when
+    Odpowiedz(temat == Temat.OCHOTA, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.FOTOGRAFOWAC_SIEBIE, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.BRAK_PEWNOSCI, wartosc == Opcja.TAK)
+then
+    insert(new Cel(Kierunek.PEWNOSC_SIEBIE));
+end
+
+rule "Cel: szukanie miejsca"
+when
+    Odpowiedz(temat == Temat.OCHOTA, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.BRAK_PEWNOSCI, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.GDZIE_CZY_CO, wartosc == Opcja.GDZIE)
+then
+    insert(new Cel(Kierunek.SZUKANIE_MIEJSCA));
+end
+
+rule "Cel: szukanie tematu"
+when
+    Odpowiedz(temat == Temat.OCHOTA, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.BRAK_PEWNOSCI, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.GDZIE_CZY_CO, wartosc == Opcja.CO)
+then
+    insert(new Cel(Kierunek.SZUKANIE_TEMATU));
+end
+
+rule "Cel: fotografia bez robienia zdjęć"
+when
+    Odpowiedz(temat == Temat.OCHOTA, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.ZWIAZANE_Z_FOTOGRAFIA, wartosc == Opcja.TAK)
+then
+    insert(new Cel(Kierunek.FOTOGRAFIA_BEZ_ZDJEC));
+end
+
+rule "Cel: odpoczynek od fotografii"
+when
+    Odpowiedz(temat == Temat.OCHOTA, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.ZWIAZANE_Z_FOTOGRAFIA, wartosc == Opcja.NIE)
+then
+    insert(new Cel(Kierunek.ODPOCZYNEK));
+end
+
+
+rule "Pytanie: ochota na fotografowanie"
+when
+    not Odpowiedz(temat == Temat.OCHOTA)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.OCHOTA, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+
+rule "Pytanie: coś związanego z fotografią"
+when
+    Odpowiedz(temat == Temat.OCHOTA, wartosc == Opcja.NIE)
+    not Odpowiedz(temat == Temat.ZWIAZANE_Z_FOTOGRAFIA)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.ZWIAZANE_Z_FOTOGRAFIA, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: aktywność umysłowa"
+when
+    Cel(kierunek == Kierunek.ODPOCZYNEK)
+    not Odpowiedz(temat == Temat.AKTYWNY_UMYSLOWO)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.AKTYWNY_UMYSLOWO, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: inspiracja z siebie"
+when
+    Cel(kierunek == Kierunek.FOTOGRAFIA_BEZ_ZDJEC)
+    not Odpowiedz(temat == Temat.INSPIRACJA_Z_SIEBIE)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.INSPIRACJA_Z_SIEBIE, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: towarzystwo"
+when
+    Cel(kierunek == Kierunek.FOTOGRAFIA_BEZ_ZDJEC)
+    Odpowiedz(temat == Temat.INSPIRACJA_Z_SIEBIE, wartosc == Opcja.TAK)
+    not Odpowiedz(temat == Temat.TOWARZYSKI)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.TOWARZYSKI, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: co zrobić ze zdjęciami w samotności"
+when
+    Cel(kierunek == Kierunek.FOTOGRAFIA_BEZ_ZDJEC)
+    Odpowiedz(temat == Temat.INSPIRACJA_Z_SIEBIE, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.TOWARZYSKI, wartosc == Opcja.NIE)
+    not Odpowiedz(temat == Temat.PUBLIKACJA)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.PUBLIKACJA, Arrays.asList(Opcja.BLOG, Opcja.FOTOKSIAZKA, Opcja.POKAZ_SLAJDOW), Opcja.BLOG, TypWyboru.WIELOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: mistrzowie fotografii"
+when
+    Cel(kierunek == Kierunek.FOTOGRAFIA_BEZ_ZDJEC)
+    Odpowiedz(temat == Temat.INSPIRACJA_Z_SIEBIE, wartosc == Opcja.NIE)
+    not Odpowiedz(temat == Temat.MISTRZOWIE)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.MISTRZOWIE, Arrays.asList(Opcja.KOUDELKA, Opcja.CARTIER_BRESSON, Opcja.AVEDON), Opcja.KOUDELKA, TypWyboru.WIELOKROTNY, new java.util.ArrayList()));
+end
+
+
+rule "Pytanie: fotografowanie siebie"
+when
+    Odpowiedz(temat == Temat.OCHOTA, wartosc == Opcja.TAK)
+    not Odpowiedz(temat == Temat.FOTOGRAFOWAC_SIEBIE)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.FOTOGRAFOWAC_SIEBIE, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: zdjęcie od kogoś innego"
+when
+    Cel(kierunek == Kierunek.AUTOPORTRET)
+    not Odpowiedz(temat == Temat.KTOS_INNY)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.KTOS_INNY, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: nastrój artystyczny"
+when
+    Cel(kierunek == Kierunek.AUTOPORTRET)
+    Odpowiedz(temat == Temat.KTOS_INNY, wartosc == Opcja.NIE)
+    not Odpowiedz(temat == Temat.ARTYSTYCZNIE)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.ARTYSTYCZNIE, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: brak pewności przy zdjęciach"
+when
+    Odpowiedz(temat == Temat.OCHOTA, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.FOTOGRAFOWAC_SIEBIE, wartosc == Opcja.NIE)
+    not Odpowiedz(temat == Temat.BRAK_PEWNOSCI)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.BRAK_PEWNOSCI, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+
+rule "Pytanie: chęć bycia pewniejszym"
+when
+    Cel(kierunek == Kierunek.PEWNOSC_SIEBIE)
+    not Odpowiedz(temat == Temat.WIECEJ_PEWNOSCI)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.WIECEJ_PEWNOSCI, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Zachęta dla niezdecydowanych"
+when
+    Cel(kierunek == Kierunek.PEWNOSC_SIEBIE)
+    Odpowiedz(temat == Temat.WIECEJ_PEWNOSCI, wartosc == Opcja.NIE)
+then
+    gui.ustawKomunikat(Komunikat.ZACHETA.getTekst());
+end
+
+rule "Pytanie: obszar pewności"
+when
+    Cel(kierunek == Kierunek.PEWNOSC_SIEBIE)
+    Odpowiedz(temat == Temat.WIECEJ_PEWNOSCI)
+    not Odpowiedz(temat == Temat.OBSZAR_PEWNOSCI)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.OBSZAR_PEWNOSCI, Arrays.asList(Opcja.W_SOBIE, Opcja.W_FOTOGRAFII), Opcja.W_SOBIE, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: czego się boisz"
+when
+    Cel(kierunek == Kierunek.PEWNOSC_SIEBIE)
+    Odpowiedz(temat == Temat.OBSZAR_PEWNOSCI, wartosc == Opcja.W_FOTOGRAFII)
+    not Odpowiedz(temat == Temat.CZEGO_SIE_BOISZ)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.CZEGO_SIE_BOISZ, Arrays.asList(Opcja.OBCYCH_LUDZI, Opcja.OPINII_INNYCH), Opcja.OBCYCH_LUDZI, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: powód obawy przed opinią"
+when
+    Odpowiedz(temat == Temat.OBSZAR_PEWNOSCI, wartosc == Opcja.W_FOTOGRAFII)
+    Odpowiedz(temat == Temat.CZEGO_SIE_BOISZ, wartosc == Opcja.OPINII_INNYCH)
+    not Odpowiedz(temat == Temat.POWOD_OBAWY)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.POWOD_OBAWY, Arrays.asList(Opcja.DZIELENIE_SIE, Opcja.BRAK_LAJKOW), Opcja.DZIELENIE_SIE, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: skok na głęboką wodę"
+when
+    Odpowiedz(temat == Temat.OBSZAR_PEWNOSCI, wartosc == Opcja.W_FOTOGRAFII)
+    Odpowiedz(temat == Temat.CZEGO_SIE_BOISZ, wartosc == Opcja.OBCYCH_LUDZI)
+    not Odpowiedz(temat == Temat.NA_GLEBOKA_WODE)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.NA_GLEBOKA_WODE, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: rozmowa z fotografowanymi"
+when
+    Odpowiedz(temat == Temat.CZEGO_SIE_BOISZ, wartosc == Opcja.OBCYCH_LUDZI)
+    Odpowiedz(temat == Temat.NA_GLEBOKA_WODE, wartosc == Opcja.TAK)
+    not Odpowiedz(temat == Temat.ROZMOWA)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.ROZMOWA, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: odległość od fotografowanych"
+when
+    Odpowiedz(temat == Temat.CZEGO_SIE_BOISZ, wartosc == Opcja.OBCYCH_LUDZI)
+    Odpowiedz(temat == Temat.NA_GLEBOKA_WODE, wartosc == Opcja.NIE)
+    not Odpowiedz(temat == Temat.ODLEGLOSC)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.ODLEGLOSC, Arrays.asList(Opcja.BLIZEJ, Opcja.DALEJ), Opcja.BLIZEJ, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: gotowość na kolejny krok"
+when
+    Odpowiedz(temat == Temat.NA_GLEBOKA_WODE, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.ROZMOWA, wartosc == Opcja.TAK)
+    not Odpowiedz(temat == Temat.KOLEJNY_KROK)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.KOLEJNY_KROK, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+
+rule "Pytanie: gdzie czy co"
+when
+    Odpowiedz(temat == Temat.OCHOTA, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.FOTOGRAFOWAC_SIEBIE, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.BRAK_PEWNOSCI, wartosc == Opcja.NIE)
+    not Odpowiedz(temat == Temat.GDZIE_CZY_CO)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.GDZIE_CZY_CO, Arrays.asList(Opcja.GDZIE, Opcja.CO), Opcja.GDZIE, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: wyjście z domu"
+when
+    Cel(kierunek == Kierunek.SZUKANIE_MIEJSCA)
+    not Odpowiedz(temat == Temat.WYJSC_Z_DOMU)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.WYJSC_Z_DOMU, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: przedmioty w domu"
+when
+    Cel(kierunek == Kierunek.SZUKANIE_MIEJSCA)
+    Odpowiedz(temat == Temat.WYJSC_Z_DOMU, wartosc == Opcja.NIE)
+    not Odpowiedz(temat == Temat.PRZEDMIOTY)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.PRZEDMIOTY, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: blisko domu"
+when
+    Cel(kierunek == Kierunek.SZUKANIE_MIEJSCA)
+    Odpowiedz(temat == Temat.WYJSC_Z_DOMU, wartosc == Opcja.TAK)
+    not Odpowiedz(temat == Temat.BLISKO_DOMU)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.BLISKO_DOMU, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: zasięg spaceru"
+when
+    Odpowiedz(temat == Temat.WYJSC_Z_DOMU, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.BLISKO_DOMU, wartosc == Opcja.TAK)
+    not Odpowiedz(temat == Temat.ZASIEG_SPACERU)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.ZASIEG_SPACERU, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: wyjazd za granicę"
+when
+    Odpowiedz(temat == Temat.WYJSC_Z_DOMU, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.BLISKO_DOMU, wartosc == Opcja.NIE)
+    not Odpowiedz(temat == Temat.ZA_GRANICE)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.ZA_GRANICE, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: wyzwanie"
+when
+    Cel(kierunek == Kierunek.SZUKANIE_TEMATU)
+    not Odpowiedz(temat == Temat.WYZWANIE)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.WYZWANIE, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: co zrobić odwrotnie"
+when
+    Cel(kierunek == Kierunek.SZUKANIE_TEMATU)
+    Odpowiedz(temat == Temat.WYZWANIE, wartosc == Opcja.TAK)
+    not Odpowiedz(temat == Temat.CO_ODWROTNIE)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.CO_ODWROTNIE, Arrays.asList(Opcja.USTAWIENIA, Opcja.PALETA_KOLOROW, Opcja.APARAT), Opcja.USTAWIENIA, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: fotografowanie z daleka"
+when
+    Odpowiedz(temat == Temat.WYZWANIE, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.CO_ODWROTNIE, wartosc == Opcja.USTAWIENIA)
+    not Odpowiedz(temat == Temat.Z_DALEKA)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.Z_DALEKA, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: pora dnia"
+when
+    Odpowiedz(temat == Temat.WYZWANIE, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.CO_ODWROTNIE, wartosc == Opcja.PALETA_KOLOROW)
+    not Odpowiedz(temat == Temat.PORA_DNIA)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.PORA_DNIA, Arrays.asList(Opcja.W_DZIEN, Opcja.W_NOCY), Opcja.W_DZIEN, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: barwy zdjęć"
+when
+    Odpowiedz(temat == Temat.CO_ODWROTNIE, wartosc == Opcja.PALETA_KOLOROW)
+    Odpowiedz(temat == Temat.PORA_DNIA)
+    not Odpowiedz(temat == Temat.BARWY)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.BARWY, Arrays.asList(Opcja.W_KOLORZE, Opcja.CZARNO_BIALO), Opcja.W_KOLORZE, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: nastrój retro"
+when
+    Odpowiedz(temat == Temat.WYZWANIE, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.CO_ODWROTNIE, wartosc == Opcja.APARAT)
+    not Odpowiedz(temat == Temat.RETRO)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.RETRO, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: cierpliwość"
+when
+    Odpowiedz(temat == Temat.CO_ODWROTNIE, wartosc == Opcja.APARAT)
+    Odpowiedz(temat == Temat.RETRO, wartosc == Opcja.TAK)
+    not Odpowiedz(temat == Temat.CIERPLIWOSC)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.CIERPLIWOSC, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: temat zdjęć"
+when
+    Cel(kierunek == Kierunek.SZUKANIE_TEMATU)
+    Odpowiedz(temat == Temat.WYZWANIE, wartosc == Opcja.NIE)
+    not Odpowiedz(temat == Temat.TEMAT_ZDJEC)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.TEMAT_ZDJEC, Arrays.asList(Opcja.ZESTAWIENIA, Opcja.ELEMENTY_GRAFICZNE, Opcja.EMOCJE), Opcja.ZESTAWIENIA, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: rodzaj zestawienia"
+when
+    Cel(kierunek == Kierunek.SZUKANIE_TEMATU)
+    Odpowiedz(temat == Temat.TEMAT_ZDJEC, wartosc == Opcja.ZESTAWIENIA)
+    not Odpowiedz(temat == Temat.RODZAJ_ZESTAWIENIA)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.RODZAJ_ZESTAWIENIA, Arrays.asList(Opcja.KONTRAST_EMOCJI, Opcja.KONTRAST_FIZYCZNY, Opcja.KONTRAST_KOLOROW), Opcja.KONTRAST_EMOCJI, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: kompozycja czy kształty"
+when
+    Cel(kierunek == Kierunek.SZUKANIE_TEMATU)
+    Odpowiedz(temat == Temat.TEMAT_ZDJEC, wartosc == Opcja.ELEMENTY_GRAFICZNE)
+    not Odpowiedz(temat == Temat.KOMPOZYCJA_CZY_KSZTALTY)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.KOMPOZYCJA_CZY_KSZTALTY, Arrays.asList(Opcja.KOMPOZYCJA, Opcja.KSZTALTY), Opcja.KOMPOZYCJA, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: tradycyjna kompozycja"
+when
+    Odpowiedz(temat == Temat.TEMAT_ZDJEC, wartosc == Opcja.ELEMENTY_GRAFICZNE)
+    Odpowiedz(temat == Temat.KOMPOZYCJA_CZY_KSZTALTY, wartosc == Opcja.KOMPOZYCJA)
+    not Odpowiedz(temat == Temat.TRADYCYJNA_KOMPOZYCJA)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.TRADYCYJNA_KOMPOZYCJA, Arrays.asList(Opcja.TAK, Opcja.NIE), Opcja.TAK, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: jakie kształty"
+when
+    Odpowiedz(temat == Temat.TEMAT_ZDJEC, wartosc == Opcja.ELEMENTY_GRAFICZNE)
+    Odpowiedz(temat == Temat.KOMPOZYCJA_CZY_KSZTALTY, wartosc == Opcja.KSZTALTY)
+    not Odpowiedz(temat == Temat.JAKIE_KSZTALTY)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.JAKIE_KSZTALTY, Arrays.asList(Opcja.KWADRATY, Opcja.TROJKATY, Opcja.KOLA), Opcja.KWADRATY, TypWyboru.WIELOKROTNY, new java.util.ArrayList()));
+end
+
+rule "Pytanie: twarz czy ciało"
+when
+    Cel(kierunek == Kierunek.SZUKANIE_TEMATU)
+    Odpowiedz(temat == Temat.TEMAT_ZDJEC, wartosc == Opcja.EMOCJE)
+    not Odpowiedz(temat == Temat.TWARZ_CZY_CIALO)
+    not Pytanie()
+then
+    insert(new Pytanie(Temat.TWARZ_CZY_CIALO, Arrays.asList(Opcja.TWARZ, Opcja.CIALO), Opcja.TWARZ, TypWyboru.JEDNOKROTNY, new java.util.ArrayList()));
+end
+
+
+rule "Zadanie: połącz fotografię z hobby"
+when
+    Cel(kierunek == Kierunek.ODPOCZYNEK)
+    Odpowiedz(temat == Temat.AKTYWNY_UMYSLOWO, wartosc == Opcja.TAK)
+then
+    insert(new Zalecenie(Zadanie.POLACZ_HOBBY));
+end
+
+rule "Zadanie: spacer bez aparatu"
+when
+    Cel(kierunek == Kierunek.ODPOCZYNEK)
+    Odpowiedz(temat == Temat.AKTYWNY_UMYSLOWO, wartosc == Opcja.NIE)
+then
+    insert(new Zalecenie(Zadanie.SPACER_BEZ_ZDJEC));
+end
+
+
+rule "Zadanie: pokaż zdjęcia ludziom"
+when
+    Cel(kierunek == Kierunek.FOTOGRAFIA_BEZ_ZDJEC)
+    Odpowiedz(temat == Temat.INSPIRACJA_Z_SIEBIE, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.TOWARZYSKI, wartosc == Opcja.TAK)
+then
+    insert(new Zalecenie(Zadanie.WYSTAWA));
+    insert(new Zalecenie(Zadanie.FILM_NA_YOUTUBE));
+end
+
+rule "Zadanie: blog"
+when
+    Odpowiedz(temat == Temat.TOWARZYSKI, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.PUBLIKACJA, wartosc == Opcja.BLOG)
+then
+    insert(new Zalecenie(Zadanie.PROWADZ_BLOG));
+end
+
+rule "Zadanie: fotoksiążka"
+when
+    Odpowiedz(temat == Temat.TOWARZYSKI, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.PUBLIKACJA, wartosc == Opcja.FOTOKSIAZKA)
+then
+    insert(new Zalecenie(Zadanie.WYDAJ_FOTOKSIAZKE));
+end
+
+rule "Zadanie: pokaz slajdów"
+when
+    Odpowiedz(temat == Temat.TOWARZYSKI, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.PUBLIKACJA, wartosc == Opcja.POKAZ_SLAJDOW)
+then
+    insert(new Zalecenie(Zadanie.ZROB_POKAZ_SLAJDOW));
+end
+
+rule "Zadanie: Josef Koudelka"
+when
+    Odpowiedz(temat == Temat.INSPIRACJA_Z_SIEBIE, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.MISTRZOWIE, wartosc == Opcja.KOUDELKA)
+then
+    insert(new Zalecenie(Zadanie.STUDIUJ_KOUDELKE));
+end
+
+rule "Zadanie: Henri Cartier-Bresson"
+when
+    Odpowiedz(temat == Temat.INSPIRACJA_Z_SIEBIE, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.MISTRZOWIE, wartosc == Opcja.CARTIER_BRESSON)
+then
+    insert(new Zalecenie(Zadanie.STUDIUJ_CARTIER_BRESSONA));
+end
+
+rule "Zadanie: Richard Avedon"
+when
+    Odpowiedz(temat == Temat.INSPIRACJA_Z_SIEBIE, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.MISTRZOWIE, wartosc == Opcja.AVEDON)
+then
+    insert(new Zalecenie(Zadanie.STUDIUJ_AVEDONA));
+end
+
+
+rule "Zadanie: portret od bliskich"
+when
+    Cel(kierunek == Kierunek.AUTOPORTRET)
+    Odpowiedz(temat == Temat.KTOS_INNY, wartosc == Opcja.TAK)
+then
+    insert(new Zalecenie(Zadanie.PORTRET_OD_BLISKICH));
+end
+
+rule "Zadanie: własny cień"
+when
+    Cel(kierunek == Kierunek.AUTOPORTRET)
+    Odpowiedz(temat == Temat.KTOS_INNY, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.ARTYSTYCZNIE, wartosc == Opcja.TAK)
+then
+    insert(new Zalecenie(Zadanie.WLASNY_CIEN));
+end
+
+rule "Zadanie: selfie w lustrze"
+when
+    Cel(kierunek == Kierunek.AUTOPORTRET)
+    Odpowiedz(temat == Temat.KTOS_INNY, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.ARTYSTYCZNIE, wartosc == Opcja.NIE)
+then
+    insert(new Zalecenie(Zadanie.SELFIE_W_LUSTRZE));
+end
+
+
+rule "Zadanie: lista małych lęków"
+when
+    Cel(kierunek == Kierunek.PEWNOSC_SIEBIE)
+    Odpowiedz(temat == Temat.OBSZAR_PEWNOSCI, wartosc == Opcja.W_SOBIE)
+then
+    insert(new Zalecenie(Zadanie.LISTA_LEKOW));
+end
+
+rule "Zadanie: publikuj to, co lubisz"
+when
+    Odpowiedz(temat == Temat.CZEGO_SIE_BOISZ, wartosc == Opcja.OPINII_INNYCH)
+    Odpowiedz(temat == Temat.POWOD_OBAWY, wartosc == Opcja.DZIELENIE_SIE)
+then
+    insert(new Zalecenie(Zadanie.PUBLIKUJ_ULUBIONE));
+end
+
+rule "Zadanie: usuń Instagrama"
+when
+    Odpowiedz(temat == Temat.CZEGO_SIE_BOISZ, wartosc == Opcja.OPINII_INNYCH)
+    Odpowiedz(temat == Temat.POWOD_OBAWY, wartosc == Opcja.BRAK_LAJKOW)
+then
+    insert(new Zalecenie(Zadanie.USUN_INSTAGRAM));
+end
+
+rule "Zadanie: poproś obcych o portret"
+when
+    Odpowiedz(temat == Temat.NA_GLEBOKA_WODE, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.ROZMOWA, wartosc == Opcja.TAK)
+then
+    insert(new Zalecenie(Zadanie.POPROS_OBCYCH));
+end
+
+rule "Zadanie: lampa błyskowa"
+when
+    Odpowiedz(temat == Temat.NA_GLEBOKA_WODE, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.ROZMOWA, wartosc == Opcja.NIE)
+then
+    insert(new Zalecenie(Zadanie.LAMPA_BLYSKOWA));
+end
+
+rule "Zadanie: technika wideo"
+when
+    Odpowiedz(temat == Temat.NA_GLEBOKA_WODE, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.ODLEGLOSC, wartosc == Opcja.BLIZEJ)
+then
+    insert(new Zalecenie(Zadanie.TECHNIKA_WIDEO));
+end
+
+rule "Zadanie: technika wędkarza"
+when
+    Odpowiedz(temat == Temat.NA_GLEBOKA_WODE, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.ODLEGLOSC, wartosc == Opcja.DALEJ)
+then
+    insert(new Zalecenie(Zadanie.TECHNIKA_WEDKARZA));
+end
+
+rule "Zadanie: kolejny krok"
+when
+    Odpowiedz(temat == Temat.ROZMOWA, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.KOLEJNY_KROK, wartosc == Opcja.TAK)
+then
+    insert(new Zalecenie(Zadanie.DZIESIEC_ODMOW));
+    insert(new Zalecenie(Zadanie.WARSZTATY));
+    insert(new Zalecenie(Zadanie.JAK_DLUGO));
+end
+
+rule "Zadanie: ćwicz dalej"
+when
+    Odpowiedz(temat == Temat.ROZMOWA, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.KOLEJNY_KROK, wartosc == Opcja.NIE)
+then
+    insert(new Zalecenie(Zadanie.DOBRA_ROBOTA));
+end
+
+
+rule "Zadanie: torba na aparat"
+when
+    Cel(kierunek == Kierunek.SZUKANIE_MIEJSCA)
+    Odpowiedz(temat == Temat.WYJSC_Z_DOMU, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.PRZEDMIOTY, wartosc == Opcja.TAK)
+then
+    insert(new Zalecenie(Zadanie.TORBA_NA_APARAT));
+end
+
+rule "Zadanie: sesja bliskich w domu"
+when
+    Cel(kierunek == Kierunek.SZUKANIE_MIEJSCA)
+    Odpowiedz(temat == Temat.WYJSC_Z_DOMU, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.PRZEDMIOTY, wartosc == Opcja.NIE)
+then
+    insert(new Zalecenie(Zadanie.BLISCY_W_DOMU));
+end
+
+rule "Zadanie: pięć przecznic"
+when
+    Odpowiedz(temat == Temat.BLISKO_DOMU, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.ZASIEG_SPACERU, wartosc == Opcja.TAK)
+then
+    insert(new Zalecenie(Zadanie.PIEC_PRZECZNIC));
+end
+
+rule "Zadanie: duże miasto"
+when
+    Odpowiedz(temat == Temat.BLISKO_DOMU, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.ZASIEG_SPACERU, wartosc == Opcja.NIE)
+then
+    insert(new Zalecenie(Zadanie.DUZE_MIASTO));
+end
+
+rule "Zadanie: podróż zagraniczna"
+when
+    Odpowiedz(temat == Temat.BLISKO_DOMU, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.ZA_GRANICE, wartosc == Opcja.TAK)
+then
+    insert(new Zalecenie(Zadanie.PODROZ_ZAGRANICZNA));
+end
+
+rule "Zadanie: wycieczka po kraju"
+when
+    Odpowiedz(temat == Temat.BLISKO_DOMU, wartosc == Opcja.NIE)
+    Odpowiedz(temat == Temat.ZA_GRANICE, wartosc == Opcja.NIE)
+then
+    insert(new Zalecenie(Zadanie.WYCIECZKA_PO_KRAJU));
+end
+
+
+rule "Zadanie: stała odległość"
+when
+    Odpowiedz(temat == Temat.CO_ODWROTNIE, wartosc == Opcja.USTAWIENIA)
+    Odpowiedz(temat == Temat.Z_DALEKA, wartosc == Opcja.TAK)
+then
+    insert(new Zalecenie(Zadanie.STALA_ODLEGLOSC));
+end
+
+rule "Zadanie: tylko makro"
+when
+    Odpowiedz(temat == Temat.CO_ODWROTNIE, wartosc == Opcja.USTAWIENIA)
+    Odpowiedz(temat == Temat.Z_DALEKA, wartosc == Opcja.NIE)
+then
+    insert(new Zalecenie(Zadanie.TYLKO_MAKRO));
+end
+
+rule "Zadanie: fotografuj w nocy"
+when
+    Odpowiedz(temat == Temat.CO_ODWROTNIE, wartosc == Opcja.PALETA_KOLOROW)
+    Odpowiedz(temat == Temat.PORA_DNIA, wartosc == Opcja.W_DZIEN)
+then
+    insert(new Zalecenie(Zadanie.FOTOGRAFUJ_W_NOCY));
+end
+
+rule "Zadanie: fotografuj w dzień"
+when
+    Odpowiedz(temat == Temat.CO_ODWROTNIE, wartosc == Opcja.PALETA_KOLOROW)
+    Odpowiedz(temat == Temat.PORA_DNIA, wartosc == Opcja.W_NOCY)
+then
+    insert(new Zalecenie(Zadanie.FOTOGRAFUJ_W_DZIEN));
+end
+
+rule "Zadanie: fotografuj czarno-biało"
+when
+    Odpowiedz(temat == Temat.CO_ODWROTNIE, wartosc == Opcja.PALETA_KOLOROW)
+    Odpowiedz(temat == Temat.BARWY, wartosc == Opcja.W_KOLORZE)
+then
+    insert(new Zalecenie(Zadanie.FOTOGRAFUJ_CZARNO_BIALO));
+end
+
+rule "Zadanie: fotografuj w kolorze"
+when
+    Odpowiedz(temat == Temat.CO_ODWROTNIE, wartosc == Opcja.PALETA_KOLOROW)
+    Odpowiedz(temat == Temat.BARWY, wartosc == Opcja.CZARNO_BIALO)
+then
+    insert(new Zalecenie(Zadanie.FOTOGRAFUJ_W_KOLORZE));
+end
+
+rule "Zadanie: tylko telefon"
+when
+    Odpowiedz(temat == Temat.CO_ODWROTNIE, wartosc == Opcja.APARAT)
+    Odpowiedz(temat == Temat.RETRO, wartosc == Opcja.NIE)
+then
+    insert(new Zalecenie(Zadanie.TYLKO_TELEFON));
+end
+
+rule "Zadanie: aparat jednorazowy"
+when
+    Odpowiedz(temat == Temat.RETRO, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.CIERPLIWOSC, wartosc == Opcja.TAK)
+then
+    insert(new Zalecenie(Zadanie.APARAT_JEDNORAZOWY));
+end
+
+rule "Zadanie: aparat natychmiastowy"
+when
+    Odpowiedz(temat == Temat.RETRO, wartosc == Opcja.TAK)
+    Odpowiedz(temat == Temat.CIERPLIWOSC, wartosc == Opcja.NIE)
+then
+    insert(new Zalecenie(Zadanie.INSTAX));
+end
+
+
+rule "Zadanie: zestawienie emocji"
+when
+    Odpowiedz(temat == Temat.TEMAT_ZDJEC, wartosc == Opcja.ZESTAWIENIA)
+    Odpowiedz(temat == Temat.RODZAJ_ZESTAWIENIA, wartosc == Opcja.KONTRAST_EMOCJI)
+then
+    insert(new Zalecenie(Zadanie.ZESTAWIENIE_EMOCJI));
+end
+
+rule "Zadanie: zestawienie fizyczne"
+when
+    Odpowiedz(temat == Temat.TEMAT_ZDJEC, wartosc == Opcja.ZESTAWIENIA)
+    Odpowiedz(temat == Temat.RODZAJ_ZESTAWIENIA, wartosc == Opcja.KONTRAST_FIZYCZNY)
+then
+    insert(new Zalecenie(Zadanie.ZESTAWIENIE_FIZYCZNE));
+end
+
+rule "Zadanie: zestawienie kolorów"
+when
+    Odpowiedz(temat == Temat.TEMAT_ZDJEC, wartosc == Opcja.ZESTAWIENIA)
+    Odpowiedz(temat == Temat.RODZAJ_ZESTAWIENIA, wartosc == Opcja.KONTRAST_KOLOROW)
+then
+    insert(new Zalecenie(Zadanie.ZESTAWIENIE_KOLOROW));
+end
+
+rule "Zadanie: tradycyjne kompozycje"
+when
+    Odpowiedz(temat == Temat.KOMPOZYCJA_CZY_KSZTALTY, wartosc == Opcja.KOMPOZYCJA)
+    Odpowiedz(temat == Temat.TRADYCYJNA_KOMPOZYCJA, wartosc == Opcja.TAK)
+then
+    insert(new Zalecenie(Zadanie.TROJPODZIAL));
+    insert(new Zalecenie(Zadanie.SPIRALA_FIBONACCIEGO));
+    insert(new Zalecenie(Zadanie.ZLOTY_PROSTOKAT));
+end
+
+rule "Zadanie: nietypowe kompozycje"
+when
+    Odpowiedz(temat == Temat.KOMPOZYCJA_CZY_KSZTALTY, wartosc == Opcja.KOMPOZYCJA)
+    Odpowiedz(temat == Temat.TRADYCYJNA_KOMPOZYCJA, wartosc == Opcja.NIE)
+then
+    insert(new Zalecenie(Zadanie.OKO_NA_SRODKU));
+    insert(new Zalecenie(Zadanie.KAT_GORNY_DOLNY));
+    insert(new Zalecenie(Zadanie.KAT_HOLENDERSKI));
+end
+
+rule "Zadanie: kwadraty"
+when
+    Odpowiedz(temat == Temat.KOMPOZYCJA_CZY_KSZTALTY, wartosc == Opcja.KSZTALTY)
+    Odpowiedz(temat == Temat.JAKIE_KSZTALTY, wartosc == Opcja.KWADRATY)
+then
+    insert(new Zalecenie(Zadanie.FOTOGRAFUJ_KWADRATY));
+end
+
+rule "Zadanie: trójkąty"
+when
+    Odpowiedz(temat == Temat.KOMPOZYCJA_CZY_KSZTALTY, wartosc == Opcja.KSZTALTY)
+    Odpowiedz(temat == Temat.JAKIE_KSZTALTY, wartosc == Opcja.TROJKATY)
+then
+    insert(new Zalecenie(Zadanie.FOTOGRAFUJ_TROJKATY));
+end
+
+rule "Zadanie: koła"
+when
+    Odpowiedz(temat == Temat.KOMPOZYCJA_CZY_KSZTALTY, wartosc == Opcja.KSZTALTY)
+    Odpowiedz(temat == Temat.JAKIE_KSZTALTY, wartosc == Opcja.KOLA)
+then
+    insert(new Zalecenie(Zadanie.FOTOGRAFUJ_KOLA));
+end
+
+rule "Zadanie: mimika twarzy"
+when
+    Odpowiedz(temat == Temat.TEMAT_ZDJEC, wartosc == Opcja.EMOCJE)
+    Odpowiedz(temat == Temat.TWARZ_CZY_CIALO, wartosc == Opcja.TWARZ)
+then
+    insert(new Zalecenie(Zadanie.MIMIKA_TWARZY));
+end
+
+rule "Zadanie: gesty ciała"
+when
+    Odpowiedz(temat == Temat.TEMAT_ZDJEC, wartosc == Opcja.EMOCJE)
+    Odpowiedz(temat == Temat.TWARZ_CZY_CIALO, wartosc == Opcja.CIALO)
+then
+    insert(new Zalecenie(Zadanie.GESTY_CIALA));
+end
